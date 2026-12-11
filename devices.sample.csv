@@ -1,0 +1,6 @@
+Name,IP,Type,Port,Location
+Lobby-Cam-01,192.0.2.11,Camera,554,Sample - lobby
+Corridor-Cam-02,192.0.2.12,Camera,554,Sample - corridor
+Reception-Phone-01,192.0.2.21,IP phone,5060,Sample - front office
+Room-TV-01,192.0.2.31,IPTV,80,Sample - guest room
+AP-Floor-02,192.0.2.41,Access point,,Sample - floor 2
