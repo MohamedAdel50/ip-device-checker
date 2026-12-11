@@ -41,6 +41,9 @@ jobs:
         run: |
           $out = & ./Test-DeviceList.ps1 -Path ./devices.sample.csv -TimeoutMs 200 -NoReport 6>&1 | Out-String
           $code = $LASTEXITCODE
+          # The script exits 1 when devices are down, which is the expected result here.
+          # Clear it so the step itself finishes clean.
+          $global:LASTEXITCODE = 0
           $out
           if ($code -ne 1) { throw "Expected exit code 1 for the all-offline sample list, got $code." }
           if ($out -notmatch 'Offline') { throw 'Expected the report to show the offline devices.' }
