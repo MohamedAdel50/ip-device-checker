@@ -1,5 +1,7 @@
 # IP Device Checker
 
+[![CI](https://github.com/MohamedAdel50/ip-device-checker/actions/workflows/ci.yml/badge.svg)](https://github.com/MohamedAdel50/ip-device-checker/actions/workflows/ci.yml)
+
 A PowerShell script that takes a list of devices, pings each one, optionally tests a TCP port,
 and tells you which ones are down.
 
@@ -44,7 +46,7 @@ A CSV file with these columns:
 
 Example ([`devices.sample.csv`](devices.sample.csv)):
 
-```
+```text
 Name,IP,Type,Port,Location
 Lobby-Cam-01,192.0.2.11,Camera,554,Sample - lobby
 Corridor-Cam-02,192.0.2.12,Camera,554,Sample - corridor
@@ -84,7 +86,7 @@ output below is what you get before you put your own devices in.
 
 ## Sample output
 
-```
+```text
 Device check - 2026-12-11 15:40:02 - 5 device(s)
 
 Name               IP          Type         Location               Status   PingMs PortTest
