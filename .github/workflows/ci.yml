@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  powershell:
+    name: PowerShell lint and smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+
+      - name: Lint the script
+        shell: pwsh
+        run: |
+          $issues = Invoke-ScriptAnalyzer -Path . -Recurse `
+            -Settings ./PSScriptAnalyzerSettings.psd1 -Severity Error, Warning
+          if ($issues) {
+            $issues | Format-Table RuleName, Severity, ScriptName, Line, Message -AutoSize |
+              Out-String -Width 200 | Write-Host
+            throw "PSScriptAnalyzer reported $($issues.Count) issue(s)."
+          }
+          Write-Host 'PSScriptAnalyzer: no issues found.'
+
+      - name: Run the script against the sample device list
+        shell: pwsh
+        run: |
+          $out = & ./Test-DeviceList.ps1 -Path ./devices.sample.csv -TimeoutMs 200 -NoReport 6>&1 | Out-String
+          $code = $LASTEXITCODE
+          $out
+          if ($code -ne 1) { throw "Expected exit code 1 for the all-offline sample list, got $code." }
+          if ($out -notmatch 'Offline') { throw 'Expected the report to show the offline devices.' }
+          Write-Host 'Smoke test passed: the script ran on the sample list and reported the offline devices.'
